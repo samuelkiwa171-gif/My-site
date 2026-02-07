@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Contacter par WhatsApp</title>
+</head>
+<body>
+
+<h2>💬 Envoyer un message WhatsApp</h2>
+
+<form id="whatsappForm">
+  <input type="text" id="nom" placeholder="Votre nom" required><br><br>
+  <input type="text" id="motif" placeholder="Votre problème ou motif" required><br><br>
+  <button type="submit">Envoyer sur WhatsApp</button>
+</form>
+
+<script>
+document.getElementById("whatsappForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  // Récupérer les valeurs
+  const nom = document.getElementById("nom").value;
+  const motif = document.getElementById("motif").value;
+
+  if(nom === "" || motif === "") {
+    alert("Veuillez remplir tous les champs !");
+    return;
+  }
+
+  // Ton numéro WhatsApp avec indicatif pays (Congo +243)
+  const numero = "243831802574";
+
+  // Créer le message à envoyer
+  const message = `Bonjour, je m'appelle ${nom}.\nMon problème / motif : ${motif}`;
+
+  // Encoder le message pour l'URL
+  const url = `https://wa.me/${numero}?text=${encodeURIComponent(message)}`;
+
+  // Ouvrir WhatsApp
+  window.open(url, "_blank");
+});
+</script>
+
+</body>
+  </html>
